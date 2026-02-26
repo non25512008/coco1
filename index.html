@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NS มะพร้าวถอดเสื้อ - มะพร้าวปั่นสด & มะพร้าวถอดเสื้อ สดใหม่ทุกวัน">
+    <title>NS มะพร้าวถอดเสื้อ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --cream: #fdf8f0; --white: #ffffff;
+            --green-50: #eef9ee; --green-100:language #d4f0d4; --green-200: #a8e0a8;
+            --green-300: #6ec96e; --green-400: #4eb84e; --green-500: #38a538;
+            --green-600: #2d8a2d; --green-700: #1e6b1e;
+            --brown-100: #f5ede0; --brown-200: #e8d8c0; --brown-300: #d4c4a8;
+            --text-dark: #1a2e1a; --text-muted: #5a6f5a; --text-light: #8a9f8a;
+            --shadow-sm: 0 2px 12px rgba(0,0,0,.06);
+            --shadow-md: 0 8px 32px rgba(0,0,0,.08);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,.12);
+            --glass: rgba(255,255,255,.65);
+            --radius: 24px;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== Particle Canvas BG ===== */
+        #particles { position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+        /* ===== Container ===== */
+        .container { position:relative; z-index:1; max-width:520px; margin:0 auto; padding:0 20px; }
+
+        /* ===== Header ===== */
+        .header {
+            padding: 40px 0 12px;
+            text-align: center;
+            animation: dropIn .8s ease-out;
+        }
+        @keyframes dropIn {
+            0% { transform:translateY(-40px); opacity:0; }
+            100% { transform:translateY(0); opacity:1; }
+        }
+        .brand-logo {
+            width:120px; height:120px;
+            background: none;
+            border-radius:0;
+            display:inline-flex; align-items:center; justify-content:center;
+            box-shadow: none;
+            margin-bottom:8px;
+            overflow:visible;
+        }
+        @keyframes logoPulse {
+            0%,100% { box-shadow: 0 8px 28px rgba(78,194,78,.3); }
+            50% { box-shadow: 0 8px 40px rgba(78,194,78,.5); }
+        }
+        .brand-logo span { font-family:'Outfit'; font-size:34px; font-weight:800; color:#fff; }
+        .brand-name { font-size:22px; font-weight:600; color:var(--text-dark); margin-top:4px; }
+        .brand-sub { font-size:13px; font-weight:300; color:var(--text-light); letter-spacing:2px; }
+
+        /* ===== Menu Tabs ===== */
+        .menu-tabs {
+            display:flex; gap:6px; justify-content:center;
+            margin:24px 0 28px;
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border-radius:50px;
+            padding:5px;
+            border:1px solid rgba(78,194,78,.15);
+            box-shadow: var(--shadow-sm);
+        }
+        .menu-tab {
+            flex:1; padding:10px 2px;
+            border:none; border-radius:46px;
+            font-family:'Kanit'; font-size:13px; font-weight:500;
+            cursor:pointer; transition:all .4s cubic-bezier(.4,0,.2,1);
+            background:transparent; color:var(--text-muted);
+            position:relative; overflow:hidden;
+            white-space: nowrap;
+        }
+        .menu-tab.active {
+            background: linear-gradient(135deg, var(--green-400), var(--green-600));
+            color:#fff;
+            box-shadow: 0 4px 20px rgba(78,194,78,.35);
+            transform: scale(1.03);
+        }
+        .menu-tab:not(.active):hover { background:var(--green-50); color:var(--green-600); }
+        .tab-emoji { font-size:18px; margin-right:2px; vertical-align:middle; }
+
+        /* ===== Product Cards ===== */
+        .menu-content { position:relative; min-height:400px; }
+        .menu-panel {
+            position:absolute; top:0; left:0; right:0;
+            opacity:0; transform:translateX(60px) scale(.96);
+            transition: all .5s cubic-bezier(.4,0,.2,1);
+            pointer-events:none;
+        }
+        .menu-panel.active {
+            opacity:1; transform:translateX(0) scale(1);
+            pointer-events:auto; position:relative;
+        }
+
+        .product-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius);
+            padding:28px;
+            border:1px solid rgba(255,255,255,.5);
+            box-shadow: var(--shadow-md);
+            margin-bottom:20px;
+            transition: transform .4s, box-shadow .4s;
+            cursor:default;
+        }
+        .product-card:hover {
+            transform: translateY(-6px) rotateX(2deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-visual {
+            width:100%; height:220px;
+            border-radius:18px;
+            overflow:hidden;
+            margin-bottom:20px;
+            position:relative;
+            background: radial-gradient(circle at 50% 40%, var(--green-50), var(--brown-100));
+            display:flex; align-items:center; justify-content:center;
+        }
+        .product-visual svg {
+            filter: drop-shadow(0 12px 24px rgba(0,0,0,.1));
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%,100% { transform:translateY(0) rotate(0deg); }
+            50% { transform:translateY(-8px) rotate(1deg); }
+        }
+
+        .product-badge {
+            position:absolute; top:12px; right:12px;
+            background: linear-gradient(135deg, var(--green-400), var(--green-600));
+            color:#fff; padding:6px 14px;
+            border-radius:30px; font-size:12px; font-weight:500;
+            animation: badgePop .6s ease-out;
+        }
+        @keyframes badgePop { 0%{transform:scale(0);} 100%{transform:scale(1);} }
+
+        .product-name { font-size:24px; font-weight:600; margin-bottom:6px; }
+        .product-desc { font-size:14px; font-weight:300; color:var(--text-muted); line-height:1.7; margin-bottom:16px; }
+
+        .price-tag {
+            display:inline-flex; align-items:baseline; gap:4px;
+            background: var(--green-50);
+            border:1.5px solid var(--green-200);
+            border-radius:16px; padding:10px 24px;
+        }
+        .price-num {
+            font-family:'Outfit'; font-size:42px; font-weight:700;
+            background: linear-gradient(135deg, var(--green-500), var(--green-700));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            display: inline-block;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .price-num.animating {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 8px rgba(78,194,78,0.4));
+        }
+        .price-unit { font-size:18px; color:var(--text-muted); }
+
+        .product-highlights {
+            display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;
+        }
+        .highlight-chip {
+            display:inline-flex; align-items:center; gap:4px;
+            background:var(--white);
+            border:1px solid var(--green-100);
+            border-radius:30px; padding:6px 14px;
+            font-size:12px; color:var(--text-muted);
+            transition: all .3s;
+        }
+        .highlight-chip:hover {
+            background:var(--green-50); border-color:var(--green-300);
+            transform:translateY(-2px);
+        }
+
+        /* ===== Section Title (for Location) ===== */
+        .section-title {
+            text-align:center; font-size:22px; font-weight:600;
+            margin:40px 0 20px; position:relative;
+        }
+        .section-title::after {
+            content:''; display:block; width:50px; height:3px;
+            background:linear-gradient(90deg,var(--green-300),var(--green-500));
+            border-radius:2px; margin:8px auto 0;
+        }
+
+        /* ===== Location ===== */
+        .location-card {
+            background:var(--glass);
+            backdrop-filter:blur(20px);
+            border-radius:var(--radius); padding:24px;
+            box-shadow:var(--shadow-md);
+            border:1px solid rgba(255,255,255,.5);
+            margin-bottom:24px;
+        }
+        .location-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+        .loc-icon {
+            width:48px; height:48px; border-radius:16px;
+            background:linear-gradient(135deg,var(--green-400),var(--green-600));
+            display:flex; align-items:center; justify-content:center;
+            font-size:22px;
+        }
+        .loc-title { font-size:18px; font-weight:500; }
+        .loc-sub { font-size:13px; font-weight:300; color:var(--text-light); }
+        .loc-map {
+            width:100%; height:200px; border-radius:16px;
+            overflow:hidden; margin-bottom:16px;
+            border:1px solid var(--green-100);
+        }
+        .loc-map iframe { width:100%; height:100%; border:none; }
+        .loc-info-row {
+            display:flex; align-items:center; gap:10px;
+            font-size:14px; color:var(--text-muted); font-weight:300;
+            margin-bottom:8px;
+        }
+        .loc-info-row .ico { color:var(--green-400); font-size:18px; }
+        .loc-nav-btn {
+            display:flex; align-items:center; justify-content:center; gap:8px;
+            width:100%; padding:14px;
+            background:linear-gradient(135deg,var(--green-400),var(--green-600));
+            color:#fff; border:none; border-radius:16px;
+            font-family:'Kanit'; font-size:15px; font-weight:500;
+            cursor:pointer; text-decoration:none;
+            transition:all .3s; margin-top:12px;
+            box-shadow:0 4px 20px rgba(78,194,78,.3);
+        }
+        .loc-nav-btn:hover {
+            transform:translateY(-3px);
+            box-shadow:0 8px 30px rgba(78,194,78,.45);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align:center; padding:24px 0 40px;
+            border-top:1px solid var(--green-100);
+        }
+        .footer p { font-size:12px; color:var(--text-light); font-weight:300; }
+
+        /* ===== Scroll Animations ===== */
+        .reveal {
+            opacity:0; transform:translateY(30px);
+            transition:opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal.d1 { transition-delay:.1s; }
+        .reveal.d2 { transition-delay:.2s; }
+        .reveal.d3 { transition-delay:.3s; }
+        .reveal.d4 { transition-delay:.4s; }
+
+        /* ===== Floating emojis ===== */
+        .float-emoji {
+            position:fixed; font-size:28px; pointer-events:none;
+            z-index:0; opacity:.15;
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform:translateY(0) rotate(0deg); opacity:.2; }
+            100% { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+        }
+
+        /* ===== Status Toast ===== */
+        .status-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-150%);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            font-size: 15px;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+        }
+        .status-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .status-open {
+            background: linear-gradient(135deg, var(--green-400), var(--green-600));
+            border: 1px solid var(--green-300);
+        }
+        .status-closed {
+            background: linear-gradient(135deg, #ff6b6b, #ee5253);
+            border: 1px solid #ff9f43;
+        }
+        .status-icon {
+            font-size: 18px;
+        }
+
+        @media(min-width:768px) {
+            .container { padding:0 40px; }
+            .product-visual { height:260px; }
+            .menu-tab { padding:12px 8px; font-size:15px; }
+            .tab-emoji { font-size:20px; margin-right:4px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Status Toast -->
+<div id="statusToast" class="status-toast">
+    <span id="statusIcon" class="status-icon"></span>
+    <span id="statusText"></span>
+</div>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <div class="brand-logo"><img src="https://cdn.phototourl.com/uploads/2026-02-24-06ff38e3-a35f-438e-9762-4d7ff07f05f5.png" alt="NS Logo" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="brand-name">มะพร้าวถอดเสื้อ</div>
+        <div class="brand-sub">COCONUT DRINKS</div>
+    </header>
+
+    <!-- Menu Tabs -->
+    <div class="menu-tabs reveal">
+        <button class="menu-tab active" data-tab="smoothie" id="tab-smoothie">
+            <span class="tab-emoji">🥤</span> มะพร้าวปั่น
+        </button>
+        <button class="menu-tab" data-tab="peeled" id="tab-peeled">
+            <span class="tab-emoji">🥥</span> ถอดเสื้อ
+        </button>
+        <button class="menu-tab" data-tab="water" id="tab-water">
+            <span class="tab-emoji">💧</span> น้ำมะพร้าว
+        </button>
+    </div>
+
+    <!-- Menu Content -->
+    <div class="menu-content">
+        <!-- Panel 1: มะพร้าวปั่น -->
+        <div class="menu-panel active" id="panel-smoothie">
+            <div class="product-card">
+                <div class="product-visual">
+                    <div class="product-badge">🔥 ขายดี!</div>
+                    <img src="https://cdn.phototourl.com/uploads/2026-02-26-96c242c4-b8fe-43c9-b960-ead250302268.png" alt="มะพร้าวปั่น" style="height:180px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.1));animation:gentleFloat 4s ease-in-out infinite;">
+                </div>
+                <div class="product-name">มะพร้าวปั่น 🥤</div>
+                <div class="product-desc">มะพร้าวน้ำหอมสดปั่น เข้มข้น หอมมัน เย็นชื่นใจ ปั่นสดใหม่ทุกแก้ว ไม่ใส่สารกันเสีย</div>
+                <div class="price-tag">
+                    <span class="price-num" data-target="35">0</span>
+                    <span class="price-unit">บาท</span>
+                </div>
+                <div class="product-highlights">
+                    <span class="highlight-chip">🥥 มะพร้าวแท้ 100%</span>
+                    <span class="highlight-chip">❄️ เย็นฉ่ำ</span>
+                    <span class="highlight-chip">🌿 ไร้สารกันเสีย</span>
+                    <span class="highlight-chip">✨ ปั่นสดใหม่</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: ถอดเสื้อ -->
+        <div class="menu-panel" id="panel-peeled">
+            <div class="product-card">
+                <div class="product-visual">
+                    <div class="product-badge">⭐ แนะนำ!</div>
+                    <img src="https://cdn.phototourl.com/uploads/2026-02-26-438606ad-9f66-482d-a0ef-bbf75730f620.png" alt="มะพร้าวถอดเสื้อ" style="height:180px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.1));animation:gentleFloat 4s ease-in-out infinite;">
+                </div>
+                <div class="product-name">มะพร้าวถอดเสื้อ 🥥</div>
+                <div class="product-desc">มะพร้าวน้ำหอมปอกเปลือกสดๆ เนื้อนุ่ม น้ำหวาน หอมธรรมชาติ พร้อมหลอดเสิร์ฟเย็นๆ</div>
+                <div class="price-tag">
+                    <span class="price-num" data-target="29">0</span>
+                    <span class="price-unit">บาท</span>
+                </div>
+                <div class="product-highlights">
+                    <span class="highlight-chip">🥥 มะพร้าวน้ำหอม</span>
+                    <span class="highlight-chip">🧊 เสิร์ฟเย็น</span>
+                    <span class="highlight-chip">💎 เนื้อนุ่ม</span>
+                    <span class="highlight-chip">🌴 สดจากสวน</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: น้ำมะพร้าว -->
+        <div class="menu-panel" id="panel-water">
+            <div class="product-card">
+                <div class="product-visual">
+                    <div class="product-badge">💧 สดชื่น!</div>
+                    <img src="https://cdn.phototourl.com/uploads/2026-02-26-dc5a3497-682a-466e-bd6d-77e74b4743ff.png" alt="น้ำมะพร้าว" style="height:180px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.1));animation:gentleFloat 4s ease-in-out infinite;">
+                </div>
+                <div class="product-name">น้ำมะพร้าว 💧</div>
+                <div class="product-desc">น้ำมะพร้าวน้ำหอมแท้ 100% หอมหวานชื่นใจ ดับกระหายได้ดีเยี่ยม สดใหม่จากสวน</div>
+                <div class="price-tag">
+                    <span class="price-num" data-target="19">0</span>
+                    <span class="price-unit">บาท</span>
+                </div>
+                <div class="product-highlights">
+                    <span class="highlight-chip">💧 น้ำแท้ 100%</span>
+                    <span class="highlight-chip">🌿 ธรรมชาติ</span>
+                    <span class="highlight-chip">🧊 เสิร์ฟเย็น</span>
+                    <span class="highlight-chip">✨ สดชื่น</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Location -->
+    <h2 class="section-title reveal">พิกัดร้าน 📍</h2>
+    <div class="location-card reveal">
+        <div class="location-header">
+            <div class="loc-icon">📍</div>
+            <div>
+                <div class="loc-title">ร้าน NS</div>
+                <div class="loc-sub">มาลิ้มลองความอร่อยกันได้เลย!</div>
+            </div>
+        </div>
+        <div class="loc-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d100.8994286!3d12.8814168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3102952439cf6fb3%3A0x3a24c8a613cc1f81!2z4LiX4Liz4Lib4LmJ4Liy4Lii4Lie4Lix4LiX4Lii4LiyIOC5gOC4iOC4nuC4tSDguIvguLLguJnguKLguYw!5e0!3m2!1sth!2sth!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="loc-info-row"><span class="ico">📍</span><span>82/25 หมู่ 12 เมืองพัทยา อ.บางละมุง ชลบุรี 20150</span></div>
+        <div class="loc-info-row"><span class="ico">🕐</span><span>เปิดทุกวัน 09:00 - 18:00</span></div>
+        <a class="loc-nav-btn" href="https://maps.app.goo.gl/j5gJXUUT5HG9hnqa8" target="_blank" rel="noopener noreferrer">
+            🧭 นำทางไปร้าน
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer reveal">
+        <p>Made with 💚 by NS</p>
+    </footer>
+</div>
+
+<script>
+// ===== Particle Canvas =====
+(function(){
+    const c=document.getElementById('particles'),x=c.getContext('2d');
+    let w,h,dots=[];
+    function resize(){w=c.width=innerWidth;h=c.height=innerHeight;}
+    resize(); addEventListener('resize',resize);
+    for(let i=0;i<35;i++) dots.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3+1,dx:Math.random()*.4-.2,dy:Math.random()*-.6-.2,o:Math.random()*.3+.05});
+    function draw(){
+        x.clearRect(0,0,w,h);
+        dots.forEach(d=>{
+            d.x+=d.dx; d.y+=d.dy;
+            if(d.y<-10){d.y=h+10;d.x=Math.random()*w;}
+            if(d.x<-10||d.x>w+10) d.dx*=-1;
+            x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);
+            x.fillStyle=`rgba(78,194,78,${d.o})`;x.fill();
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+
+// ===== Tab Switching =====
+document.querySelectorAll('.menu-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.menu-tab').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+        
+        // Reset prices to 0 strictly before triggering animation
+        document.querySelectorAll('.menu-panel.active .price-num').forEach(el=>el.textContent='0');
+        animatePrices();
+    });
+});
+
+// ===== Animated Price Counter =====
+function runNumberAnim(el){
+    const target=+el.dataset.target;
+    // Prevent re-run only if the animation is actually complete
+    if(parseInt(el.textContent) === target) return;
+    
+    let cur=0;
+    el.textContent='0';
+    el.classList.add('animating');
+    
+    // Smooth ease-out function
+    const easeOutQuad = t => t * (2 - t);
+    const duration = 1200; // ms
+    const startTime = performance.now();
+    
+    const step = (currentTime) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutQuad(progress);
+        
+        cur = Math.floor(easedProgress * target);
+        el.textContent = cur;
+        
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        } else {
+            el.textContent = target; // Ensure it ends exactly on target
+            setTimeout(() => el.classList.remove('animating'), 100);
+        }
+    };
+    requestAnimationFrame(step);
+}
+
+function animatePrices(){
+    document.querySelectorAll('.menu-panel.active .price-num').forEach(el=>runNumberAnim(el));
+}
+
+// Trigger animation when scrolling to it
+const priceObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            runNumberAnim(e.target);
+            priceObs.unobserve(e.target);
+        }
+    });
+}, {threshold: 0.5});
+document.querySelectorAll('.price-num').forEach(el=>priceObs.observe(el));
+
+// ===== Store Status Toast =====
+function checkStoreStatus() {
+    const now = new Date();
+    // Use Thailand time (UTC+7) just in case
+    const options = { timeZone: 'Asia/Bangkok', hour: '2-digit', hour12: false };
+    const bkkHour = parseInt(new Intl.DateTimeFormat('en-US', options).format(now), 10);
+    
+    const toast = document.getElementById('statusToast');
+    const icon = document.getElementById('statusIcon');
+    const text = document.getElementById('statusText');
+    
+    // Open from 09:00 to 18:00 (17:59:59)
+    const isOpen = bkkHour >= 9 && bkkHour < 18;
+    
+    if(isOpen) {
+        toast.className = 'status-toast status-open';
+        icon.textContent = '✨';
+        text.textContent = 'ร้านเปิดแล้ว แวะมาเติมความสดชื่นได้เลย!';
+    } else {
+        toast.className = 'status-toast status-closed';
+        icon.textContent = '🌙';
+        text.textContent = 'ร้านปิดแล้วน้า เปิดอีกที 09:00 น.';
+    }
+    
+    // Show toast
+    setTimeout(() => {
+        toast.classList.add('show');
+        // Hide after 5 seconds
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 5000);
+    }, 1000);
+}
+
+// Run on page load
+window.addEventListener('DOMContentLoaded', checkStoreStatus);
+
+// ===== Scroll Reveal =====
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.15,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ===== Floating Emojis =====
+const emojis=['🥥','🌴','🥤','✨','🧊','💚'];
+setInterval(()=>{
+    const em=document.createElement('div');
+    em.className='float-emoji';
+    em.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    em.style.left=Math.random()*100+'vw';
+    em.style.bottom='-40px';
+    em.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(em);
+    setTimeout(()=>em.remove(),12000);
+},2500);
+</script>
+
+</body>
+</html>
